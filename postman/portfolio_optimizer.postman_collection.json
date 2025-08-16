@@ -1,0 +1,242 @@
+{
+	"info": {
+		"_postman_id": "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
+		"name": "Portfolio Optimizer API",
+		"description": "Colección de Postman para el microservicio de optimización de portafolio usando Knapsack 0/1 con programación dinámica",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Health Check",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{base_url}}/health",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"health"
+					]
+				},
+				"description": "Verifica el estado de salud del microservicio"
+			},
+			"response": []
+		},
+		{
+			"name": "API Info",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{base_url}}/",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						""
+					]
+				},
+				"description": "Obtiene información general de la API"
+			},
+			"response": []
+		},
+		{
+			"name": "Caso de Éxito 1 - Fondos",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"capacidad\": 10000,\n  \"objetos\": [\n    {\"nombre\": \"Fondo_A\", \"peso\": 2000, \"ganancia\": 1500},\n    {\"nombre\": \"Fondo_B\", \"peso\": 4000, \"ganancia\": 3500},\n    {\"nombre\": \"Fondo_C\", \"peso\": 5000, \"ganancia\": 4000},\n    {\"nombre\": \"Fondo_D\", \"peso\": 3000, \"ganancia\": 2500},\n    {\"nombre\": \"Fondo_E\", \"peso\": 1500, \"ganancia\": 1800}\n  ]\n}"
+				},
+				"url": {
+					"raw": "{{base_url}}/optimizar",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"optimizar"
+					]
+				},
+				"description": "Caso de éxito 1: Fondos de inversión con capacidad 10,000\nResultado esperado: [\"Fondo_B\", \"Fondo_C\", \"Fondo_E\"] con ganancia 9,300"
+			},
+			"response": []
+		},
+		{
+			"name": "Caso de Éxito 2 - Acciones y Bonos",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"capacidad\": 8000,\n  \"objetos\": [\n    {\"nombre\": \"Acción_X\", \"peso\": 1000, \"ganancia\": 800},\n    {\"nombre\": \"Acción_Y\", \"peso\": 2500, \"ganancia\": 2200},\n    {\"nombre\": \"Acción_Z\", \"peso\": 3000, \"ganancia\": 2800},\n    {\"nombre\": \"Bono_P\", \"peso\": 4000, \"ganancia\": 3000},\n    {\"nombre\": \"Bono_Q\", \"peso\": 1500, \"ganancia\": 1200}\n  ]\n}"
+				},
+				"url": {
+					"raw": "{{base_url}}/optimizar",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"optimizar"
+					]
+				},
+				"description": "Caso de éxito 2: Acciones y bonos con capacidad 8,000\nResultado esperado: [\"Acción_Y\", \"Acción_Z\", \"Bono_Q\"] con ganancia 6,200"
+			},
+			"response": []
+		},
+		{
+			"name": "Caso de Éxito 3 - Criptos y ETFs",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"capacidad\": 5000,\n  \"objetos\": [\n    {\"nombre\": \"Cripto_1\", \"peso\": 500, \"ganancia\": 700},\n    {\"nombre\": \"Cripto_2\", \"peso\": 800, \"ganancia\": 1000},\n    {\"nombre\": \"ETF_1\", \"peso\": 1500, \"ganancia\": 1300},\n    {\"nombre\": \"ETF_2\", \"peso\": 2000, \"ganancia\": 1800},\n    {\"nombre\": \"NFT_Alpha\", \"peso\": 3000, \"ganancia\": 2500}\n  ]\n}"
+				},
+				"url": {
+					"raw": "{{base_url}}/optimizar",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"optimizar"
+					]
+				},
+				"description": "Caso de éxito 3: Criptomonedas, ETFs y NFTs con capacidad 5,000\nResultado esperado: [\"Cripto_1\", \"Cripto_2\", \"ETF_1\", \"ETF_2\"] con ganancia 4,800"
+			},
+			"response": []
+		},
+		{
+			"name": "Error - Capacidad Negativa",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"capacidad\": -1000,\n  \"objetos\": [\n    {\"nombre\": \"Test\", \"peso\": 500, \"ganancia\": 300}\n  ]\n}"
+				},
+				"url": {
+					"raw": "{{base_url}}/optimizar",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"optimizar"
+					]
+				},
+				"description": "Caso de error: Capacidad negativa (debe retornar 422)"
+			},
+			"response": []
+		},
+		{
+			"name": "Error - Peso Negativo",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"capacidad\": 1000,\n  \"objetos\": [\n    {\"nombre\": \"Test\", \"peso\": -500, \"ganancia\": 300}\n  ]\n}"
+				},
+				"url": {
+					"raw": "{{base_url}}/optimizar",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"optimizar"
+					]
+				},
+				"description": "Caso de error: Peso negativo (debe retornar 422)"
+			},
+			"response": []
+		},
+		{
+			"name": "Error - Nombre Vacío",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"capacidad\": 1000,\n  \"objetos\": [\n    {\"nombre\": \"\", \"peso\": 500, \"ganancia\": 300}\n  ]\n}"
+				},
+				"url": {
+					"raw": "{{base_url}}/optimizar",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"optimizar"
+					]
+				},
+				"description": "Caso de error: Nombre vacío (debe retornar 422)"
+			},
+			"response": []
+		},
+		{
+			"name": "Caso Límite - Capacidad Cero",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"capacidad\": 0,\n  \"objetos\": [\n    {\"nombre\": \"Test_A\", \"peso\": 1000, \"ganancia\": 500},\n    {\"nombre\": \"Test_B\", \"peso\": 2000, \"ganancia\": 1000}\n  ]\n}"
+				},
+				"url": {
+					"raw": "{{base_url}}/optimizar",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"optimizar"
+					]
+				},
+				"description": "Caso límite: Capacidad cero (debe retornar seleccionados vacíos)"
+			},
+			"response": []
+		}
+	],
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "http://localhost:8000",
+			"type": "string"
+		}
+	]
+}
